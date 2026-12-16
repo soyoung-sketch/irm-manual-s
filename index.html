@@ -31750,7 +31750,7 @@ function ytOpen(v, start) {
       events: { onReady: e => { ytNoCaptions(e.target); try { e.target.playVideo(); } catch (_) {} },
                 onApiChange: e => ytNoCaptions(e.target),
                 onError: () => { if (_curVideo === v) ytFallback(v, videoTime()); },
-                onStateChange: e => { if (e.data === 1 && !e.target._ccOff) { e.target._ccOff = 1; ytNoCaptions(e.target); } } } });
+                onStateChange: e => { if (e.data === 1) ytNoCaptions(e.target); } } });   // PDA-MERGE ENGINE v8: 유튜브가 다시 재생될 때마다(챕터·일시정지 뒤·진행바) 자동 자막을 다시 켜므로 매번 끔
     clearInterval(_ytTimer);
     _ytTimer = setInterval(() => { try { if (_yt && _yt.getCurrentTime) markChapter(_yt.getCurrentTime()); } catch (_) {} }, 500);
   }).catch(() => { if (_curVideo === v) ytPlain(v.yt, start); });
